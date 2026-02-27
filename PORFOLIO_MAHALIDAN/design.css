@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: url('wow.webp') no-repeat center center/cover;
+    margin: 0;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+.form-container {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 26px;
+}
+
+label {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    display: block;
+    text-align: left;
+    margin: 10px 0 5px;
+    color: #ffffff;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+input, select {
+    background: rgb(250, 250, 250);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    color: #000000;
+}
+
+button {
+    background: linear-gradient(135deg, #b537c0, #a14bd3);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #ff5f6d, #ff758c);
+}
+
+.login-link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #fff;
+}
+
+.login-link a {
+    color: #ff002b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 20px;
+        height: auto;
+    }
+    .form-container {
+        width: 100%;
+    }
+}

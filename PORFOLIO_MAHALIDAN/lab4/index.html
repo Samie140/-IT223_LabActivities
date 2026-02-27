@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="back-btn-container">
+        <a href="../index.html" class="back-btn">← Back to Portfolio</a>
+    </div>
+
+    <div class="quiz-container">
+        <!-- Category Selection -->
+        <div id="category-selection">
+            <div class="quiz-header">
+                <h1><i class="fas fa-brain"></i> Knowledge Quiz</h1>
+                <p>Choose a category to test your knowledge!</p>
+            </div>
+
+            <div class="categories">
+                <div class="category-card" onclick="startQuiz('general')">
+                    <div class="category-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>General Knowledge</h3>
+                    <p>Test your knowledge about the world</p>
+                    <span class="question-count">10 Questions</span>
+                </div>
+
+                <div class="category-card" onclick="startQuiz('html')">
+                    <div class="category-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3>HTML</h3>
+                    <p>HyperText Markup Language basics</p>
+                    <span class="question-count">10 Questions</span>
+                </div>
+
+                <div class="category-card" onclick="startQuiz('css')">
+                    <div class="category-icon">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <h3>CSS</h3>
+                    <p>Cascading Style Sheets fundamentals</p>
+                    <span class="question-count">10 Questions</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Content -->
+        <div id="quiz-content" class="hidden">
+            <div class="quiz-header">
+                <h1 id="quizTitle"><i class="fas fa-question-circle"></i> Quiz</h1>
+                <p id="quizSubtitle">Answer the questions below</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <p class="progress-text"><span id="currentQ">1</span> of <span id="totalQ">10</span> Questions</p>
+
+            <div class="question-container" id="questionContainer">
+                <div class="category-badge" id="categoryBadge">General Knowledge</div>
+                <h2 id="question"></h2>
+                <div class="options" id="options"></div>
+            </div>
+
+            <div class="quiz-buttons">
+                <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="result-container" class="result-container hidden">
+            <div class="result-icon" id="resultIcon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h2 id="resultTitle">Quiz Complete!</h2>
+            <p class="score-text">Your Score: <span id="score"></span></p>
+            <div class="result-message" id="resultMessage"></div>
+            <div class="result-buttons">
+                <button class="btn btn-secondary" onclick="backToCategories()">
+                    <i class="fas fa-th-large"></i> Categories
+                </button>
+                <button class="btn btn-primary" onclick="restartQuiz()">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

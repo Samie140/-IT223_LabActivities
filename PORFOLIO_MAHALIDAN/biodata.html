@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata - Criszha Mae Mahalidan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #1a1a1a;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .resume-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #2d2d2d;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .resume-header {
+            background: linear-gradient(135deg, #ff6b35, #ff4d00);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .resume-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            background: #fff;
+            padding: 3px;
+        }
+        
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .profile-title {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .resume-content {
+            padding: 20px;
+        }
+        
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #242424;
+            border-radius: 10px;
+            border-left: 4px solid #ff4d00;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff4d00;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .section-title i {
+            font-size: 18px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #ff4d00;
+            margin-bottom: 5px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        
+        .info-value {
+            font-size: 15px;
+        }
+        
+        .contact-list, .education-list, .experience-list, .skills-list, .hobbies-list {
+            list-style: none;
+        }
+        
+        .contact-list li, .education-list li, .experience-list li, .skills-list li, .hobbies-list li {
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-list li:hover, .education-list li:hover, .experience-list li:hover, .skills-list li:hover, .hobbies-list li:hover {
+            background: #2d2d2d;
+            border-color: #ff4d00;
+            transform: translateX(5px);
+        }
+        
+        .contact-list i, .education-list i, .experience-list i, .skills-list i, .hobbies-list i {
+            color: #ff4d00;
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .skill-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            text-align: center;
+            font-weight: 500;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            background: #2d2d2d;
+            border-color: #ff4d00;
+            transform: translateY(-2px);
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #ff4d00;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .back-btn:hover {
+            background: #ff6b35;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,77,0,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .resume-container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .resume-content {
+                padding: 20px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+        
+        @media print {
+            .back-btn {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .resume-container {
+                box-shadow: none;
+                background: white;
+            }
+            
+            .resume-header {
+                background: #f4f4f4;
+                color: black;
+            }
+            
+            .section {
+                background: #f9f9f9;
+                border-color: #333;
+            }
+            
+            .info-item, .contact-list li, .education-list li, .experience-list li, .skills-list li, .hobbies-list li {
+                background: white;
+                border-color: #ddd;
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Portfolio</a>
+    
+    <div class="resume-container">
+        <!-- Header -->
+        <div class="resume-header">
+            <div class="profile-section">
+                <div class="profile-image">
+                    <img src="MYDP.jpg" alt="Profile Picture">
+                </div>
+                <div class="profile-info">
+                    <h1 class="profile-name">CRISZHA MAE G. MAHALIDAN</h1>
+                    <p class="profile-title">2nd Year IT College Student</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="resume-content">
+            <!-- Personal Information -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i>
+                    Personal Information
+                </h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Age</div>
+                        <div class="info-value">21 years old</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Date of Birth</div>
+                        <div class="info-value">October 06, 2004</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Place of Birth</div>
+                        <div class="info-value">plaridel Lao, Misamis Occidental</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Nationality</div>
+                        <div class="info-value">Filipino</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Religion</div>
+                        <div class="info-value">Catholic</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Civil Status</div>
+                        <div class="info-value">Single</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contacts -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-address-book"></i>
+                    Contacts
+                </h2>
+                <ul class="contact-list">
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>mahalidancriszhamae@gmail.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span>09854255383</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Burgos Lopez Jeana, Misamis Occidental</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Education -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    Education
+                </h2>
+                <ul class="education-list">
+                    <li>
+                        <i class="fas fa-university"></i>
+                        <div>
+                            <strong>College</strong><br>
+                            2nd Year BS Information Technology<br>
+                            <small>Continuously improving technical and communication skills through academic coursework, coding exercises, and collaborative projects.</small>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-school"></i>
+                        <div>
+                            <strong>Senior High School (2022-2023)</strong><br>
+                            Deor and Dune Academe School Technology, INC
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-building"></i>
+                        <div>
+                            <strong>Elementary (2016-2017)</strong><br>
+                            Burgos Lopez Jeana Elementary School
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            
+        </div>
+    </div>
+</body>
+</html>

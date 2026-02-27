@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .back-btn-container {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 100;
+        }
+        .back-btn {
+            display: inline-block;
+            background: #ff4d00;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-family: Arial, sans-serif;
+        }
+        .back-btn:hover {
+            background: #ff6b35;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,77,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="back-btn-container">
+        <a href="../index.html" class="back-btn">← Back to Portfolio</a>
+    </div>
+    
+    <div class="profile-card">
+        <img src="image/picture_nko.jpg" alt="Profile Picture" class="profile-img">
+        <h2>Criszha Mae G. Mahalidan</h2>
+        <p>Web Developer | Designer</p>
+        <p>"Coding is my passion!"</p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/Criszhamae20" target="_blank" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/criszha_maee?igsh=dHBhMHJoYWMwMzQ4" target="_blank" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.tiktok.com/@samieee906?_r=1&_t=ZS-941dKhCpoGO" target="_blank" title="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+        </div>
+        <a href="about.html" class="btn">About Me</a>
+    </div>
+</body>
+</html>
